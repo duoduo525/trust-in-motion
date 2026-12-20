@@ -1,0 +1,92 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --cover-paper: #f4f1e9;
+  --cover-ink: #1c211f;
+  --cover-red: #9f3930;
+  --cover-rule: #c8c4bb;
+  --editorial-face: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+
+.top { background: #f4f1e9f7; color: var(--cover-ink); border-color: #25292329; }
+.top a, .nav .mono { color: var(--cover-ink); }
+.nav .mono { letter-spacing: .035em; }
+.nav ul a:hover { color: var(--cover-red); }
+.nav .wordmark { text-decoration: none; }
+.nav:has(a:focus-visible) { outline: 0; }
+.nav .mark { border-color: var(--cover-red); }
+
+.opening.cover-edition { background: var(--cover-paper); color: var(--cover-ink); }
+.cover-edition::after { content: none; }
+.cover-edition .opening-frame { display: block; min-height: 0; padding-block: clamp(2.1rem, 4.55vw, 4.1rem) 0; }
+.cover-header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 1.1rem 3.25rem; margin-bottom: clamp(1.1rem, 2.65vw, 2.4rem); }
+.cover-overline { display: flex; align-items: center; gap: .65rem; color: #544d46; font-size: .88rem; font-weight: 580; }
+.cover-overline::before { content: ""; height: 1px; width: 1.35rem; background: var(--cover-red); }
+.cover-edition h1 { margin: .17rem 0 0 -.025em; font: 400 clamp(5rem, 11.8vw, 10.75rem)/.87 var(--editorial-face); letter-spacing: -.035em; word-spacing: 0; }
+.cover-edition h1 span { color: var(--cover-red); }
+.cover-aside { width: min(18rem, 23vw); padding-bottom: .15rem; }
+.cover-tagline { font: 400 clamp(1.62rem, 2.8vw, 2.72rem)/.97 var(--editorial-face); letter-spacing: -.025em; }
+.cover-deck { max-width: 25ch; font-size: .97rem; color: #4e524a; margin-top: .75rem; }
+
+.cover-photo { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: end; min-height: 300px; aspect-ratio: 2.28; margin: 0; background: #2c3231; color: #f7f4eb; }
+.cover-photo picture { position: absolute; display: block; z-index: -2; inset: 0; overflow: hidden; }
+.cover-photo picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 64% 57%; transform: scale(1.028) translate3d(var(--image-x, 0px),var(--image-y, 0px),0); transition: transform .65s cubic-bezier(.24,.79,.32,1); }
+.cover-photo::after { content: ""; position: absolute; z-index: -1; inset: 54% 0 0; background: linear-gradient(0deg,#101411d9,transparent); pointer-events: none; }
+.cover-photo figcaption { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: .7rem; padding: clamp(.9rem, 2.3vw, 1.9rem); }
+.cover-photo figcaption > span { font-size: .81rem; font-weight: 500; text-shadow: 0 1px 7px #141815; }
+.cover-photo .screen-button-primary { border-radius: 2px; background: var(--cover-paper); border-color: var(--cover-paper); }
+.cover-photo .screen-button-primary:hover { background: #ffd5c5; border-color: #ffd5c5; }
+.cover-foot { display: flex; justify-content: space-between; align-items: center; gap: .9rem; min-height: 59px; border-bottom: 1px solid var(--cover-rule); font-size: .86rem; color: #535650; }
+.cover-foot a { display: inline-flex; align-items: center; gap: .65rem; color: #2b322e; font-weight: 650; text-decoration: underline; text-decoration-color: #a34d43; }
+.cover-anchor-mark { width: .4rem; height: .4rem; border-right: 1px solid var(--cover-red); border-bottom: 1px solid var(--cover-red); transform: translateY(-2px) rotate(45deg); }
+
+.timing-section { background: var(--cover-paper); }
+.timing-intro .editorial-kicker { letter-spacing: .03em; text-transform: none; font: 600 .92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.timing-intro h2 { font: 400 clamp(3.9rem, 6vw, 6.4rem)/.85 var(--editorial-face); letter-spacing: -.027em; }
+.timing-panel { background: #252c29; border: 1px solid #1e2723; border-radius: 3px; color: #f2efe6; box-shadow: 0 1.3rem 2.45rem #291d161f; }
+.timing-head, .timing-row { border-color: #56615b; }
+.timing-head output { color: #e1ddd2; }
+.timing-head output strong { color: #ffc0a9; font: 400 3.2rem/.85 var(--editorial-face); }
+.timing-ticks, .timing-row-label span, .timing-note { color: #d7d9d0; }
+.timing-lane { background: #525c56; }
+.timing-window { background: #8bb9ab; }
+.timing-row-authority .timing-window::after { background: repeating-linear-gradient(-45deg,#8bb9ab 0 1px,transparent 1px 3px); }
+.timing-row-company .timing-window { background: #e69577; }
+.timing-pin { background: #fff8ed; box-shadow: 0 0 0 2px #26302b; }
+.timing-control input { accent-color: #e69e83; }
+.timing-presets button { color: #f0eee5; border-color: #8c998e; }
+.timing-presets button:hover:not([aria-pressed="true"]) { background: #46514b; }
+.timing-presets button[aria-pressed="true"] { background: #ede8db; border-color: #ede8db; color: #2a302a; }
+.timing-reading { color: #f3efe5; }
+.timing-note a { color: #ffc0a9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-edition .cover-title { animation: title-arrival .65s cubic-bezier(.23,.8,.24,1) both; }
+  .cover-photo picture { animation: photo-arrival .94s .08s cubic-bezier(.22,.73,.20,1) both; }
+  @keyframes title-arrival { from { opacity: .35; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes photo-arrival { from { clip-path: inset(0 0 10% 0); opacity: .35; } to { clip-path: inset(0); opacity: 1; } }
+}
+
+@media (max-width: 820px) {
+  .cover-header { gap: .85rem 1.1rem; }
+  .cover-aside { width: min(15rem, 26vw); }
+  .cover-edition h1 { font-size: clamp(4.1rem, 11.15vw, 7rem); }
+}
+
+@media (max-width: 650px) {
+  .cover-header { display: block; }
+  .cover-edition h1 { font-size: clamp(3.8rem, 14vw, 6.2rem); margin-top: .35rem; }
+  .cover-aside { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.4rem; width: auto; margin-top: 1.05rem; }
+  .cover-tagline { font-family: inherit; font-weight: 640; font-size: 1rem; line-height: 1.2; letter-spacing: -.025em; }
+  .cover-tagline br { display: none; }
+  .cover-deck { margin: 0; font-size: .88rem; max-width: 31ch; }
+  .cover-photo { aspect-ratio: .9; min-height: 260px; }
+  .cover-photo picture img { object-position: 65% 56%; }
+  .cover-photo figcaption > span { font-size: .73rem; }
+  .cover-foot { font-size: .78rem; }
+}

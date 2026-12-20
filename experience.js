@@ -1,50 +1,21 @@
-const openingVideo = document.querySelector("#opening-motion");
-const motionToggle = document.querySelector("#motion-toggle");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const cover = document.querySelector(".cover-photo");
+const coverMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-function playOpening() {
-  if (!openingVideo.getAttribute("src")) openingVideo.src = openingVideo.dataset.src;
-  openingVideo.play().catch(() => {
-    motionToggle.textContent = "Play background";
-  });
+function resetCover() {
+  cover.style.removeProperty("--image-x");
+  cover.style.removeProperty("--image-y");
 }
 
-motionToggle.hidden = false;
-openingVideo.addEventListener("playing", () => {
-  openingVideo.classList.add("is-running");
-  motionToggle.textContent = "Pause background";
+cover.addEventListener("pointermove", (event) => {
+  if (!coverMotion.matches) return;
+  const bounds = cover.getBoundingClientRect();
+  const x = (0.5 - (event.clientX - bounds.left) / bounds.width) * 17;
+  const y = (0.5 - (event.clientY - bounds.top) / bounds.height) * 12;
+  cover.style.setProperty("--image-x", `${x.toFixed(1)}px`);
+  cover.style.setProperty("--image-y", `${y.toFixed(1)}px`);
 });
-openingVideo.addEventListener("pause", () => {
-  motionToggle.textContent = openingVideo.ended ? "Replay background" : "Play background";
-});
-openingVideo.addEventListener("ended", () => {
-  motionToggle.textContent = "Replay background";
-});
-openingVideo.addEventListener("error", () => {
-  openingVideo.classList.remove("is-running");
-  motionToggle.hidden = true;
-});
-motionToggle.addEventListener("click", () => {
-  if (openingVideo.paused) playOpening();
-  else openingVideo.pause();
-});
-reduceMotion.addEventListener("change", (event) => {
-  if (event.matches) openingVideo.pause();
-});
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) openingVideo.pause();
-});
-
-if (!reduceMotion.matches && !navigator.connection?.saveData) {
-  const opening = document.querySelector(".opening");
-  const visibleOpening = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !document.hidden && !reduceMotion.matches) {
-      playOpening();
-      visibleOpening.disconnect();
-    }
-  }, { threshold: 0.3 });
-  visibleOpening.observe(opening);
-}
+cover.addEventListener("pointerleave", resetCover);
+coverMotion.addEventListener("change", resetCover);
 
 const timingControl = document.querySelector("#disengagement");
 const timingChart = document.querySelector("#timing-chart");
