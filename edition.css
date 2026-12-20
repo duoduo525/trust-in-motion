@@ -14,9 +14,9 @@
 }
 
 .top { background: #f4f1e9f7; color: var(--cover-ink); border-color: #25292329; }
-.top a, .nav .mono { color: var(--cover-ink); }
+.top a, .top .nav ul a, .nav .mono { color: var(--cover-ink); }
 .nav .mono { letter-spacing: .035em; }
-.nav ul a:hover { color: var(--cover-red); }
+.top .nav ul a:hover { color: var(--cover-red); }
 .nav .wordmark { text-decoration: none; }
 .nav:has(a:focus-visible) { outline: 0; }
 .nav .mark { border-color: var(--cover-red); }
@@ -64,6 +64,42 @@
 .timing-presets button[aria-pressed="true"] { background: #ede8db; border-color: #ede8db; color: #2a302a; }
 .timing-reading { color: #f3efe5; }
 .timing-note a { color: #ffc0a9; }
+
+/* Carry the cover's type and materials through the full campaign. */
+body { background: var(--cover-paper); }
+.section { padding-block: clamp(4rem, 8.1vw, 7.5rem); }
+.section h2 { font: 400 clamp(3.55rem, 7.2vw, 7.6rem)/.91 var(--editorial-face); letter-spacing: -.035em; }
+.section .kicker { font: 650 .87rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-transform: none; letter-spacing: .015em; }
+.section .lede { font-size: clamp(1.05rem, 1.55vw, 1.29rem); max-width: 52ch; line-height: 1.5; }
+#context, #dialogue, #social { background: var(--cover-paper); --rule: #bbb5a8; --red: #953e34; }
+#context, #dialogue { border-block-start: 1px solid #2529232b; }
+#context .figure, #dialogue .form { background: #fcfaf4; border: 1px solid #bdb6a8; border-radius: 2px; box-shadow: 0 .8rem 1.8rem #5545360c; }
+#context .switch button, #plan .switch button { border-radius: 2px; }
+#context .audience { padding-inline-start: clamp(.85rem, 3vw, 2rem); border-inline-start: 2px solid #a75647; }
+#open, #tracker { background: #252c29; --dark: #252c29; --muted: #d3d8ce; --rule: #7a857c; --red: #f1b39f; }
+#open .terminal, #tracker .tracker { border-color: #758074; background: #303a34; }
+#open .termbar { background: #343f38; }
+#open .evidence details[open], #tracker details[open] { background: #303a34; }
+#open .evidence details[open] > summary, #tracker details[open] > summary { color: #ffd5c5; }
+#open .evidence details, #tracker details { padding-inline: clamp(.65rem, 2vw, 1.2rem); }
+#film.theatre { background: #141b1a; --muted: #cbd1c8; }
+#film .chapter-list button[aria-current="true"] { background: #303d36; }
+#film .chapter-list button:hover { background: #34413a; }
+#film .player { box-shadow: 0 1.4rem 3rem #0005; }
+#dialogue .form h3 { font-family: var(--editorial-face); font-weight: 400; font-size: clamp(2rem, 3.3vw, 3.35rem); }
+#dialogue .action { border-radius: 2px; }
+#social .socialgrid img { border-radius: 2px; box-shadow: 0 .7rem 1.75rem #28221924; }
+#plan { background: #e8e3d8; border-block-start: 1px solid #2529232b; }
+#plan .gantt { background: #f6f2e9; }
+#plan .metrics { border-top-color: #a39b8d; }
+.closing { background: #252c29; color: #eeeae1; }
+.closing h3 { font-family: var(--editorial-face); font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.8rem); }
+.closing a { color: #f8c1b1; }
+
+@media (max-width: 500px) {
+  .section h2 { font-size: clamp(3.15rem, 12.4vw, 5rem); }
+  #open .evidence details, #tracker details { padding-inline: .55rem; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .cover-edition .cover-title { animation: title-arrival .65s cubic-bezier(.23,.8,.24,1) both; }
